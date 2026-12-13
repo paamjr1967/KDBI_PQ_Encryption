@@ -1,0 +1,3 @@
+-r requirements.txt
+pycryptodomex==3.24.2
+JPype1==1.8.1
