@@ -1,173 +1,173 @@
-id,profile,status,module,selection
-1,3DES,round-trip,providers,
-2,A5/1,catalogue only,,
-3,A5/2,catalogue only,,
-4,A5/3,catalogue only,,
-5,A5/4,catalogue only,,
-6,ADFGVX,round-trip,classical,
-7,ADFGX,round-trip,classical,
-8,AES-128,round-trip,providers,
-9,AES-128-CTR,round-trip,lab,
-10,AES-192,round-trip,providers,
-11,AES-256,round-trip,providers,
-12,AES-256-CBC,round-trip,lab,
-13,AES-256-CTR,round-trip,lab,
-14,AES-CCM,round-trip,lab,AES-256
-15,AES-CCM-8,round-trip,lab,AES-256
-16,AES-GCM,round-trip,lab,AES-256
-17,AES-GCM-SIV,round-trip,lab,AES-256
-18,AES-PMAC-SIV,catalogue only,,
-19,AES-SIV (two AES-256 keys),round-trip,lab,
-20,Affine Cipher,round-trip,classical,
-21,ARIA,round-trip,providers,
-22,Ascon-128,round-trip,providers,
-23,Ascon-128a,round-trip,providers,
-24,Ascon-AEAD128,round-trip,providers,
-25,Atbash,round-trip,classical,
-26,Autokey Cipher,round-trip,classical,
-27,Bacon Cipher,round-trip,classical,
-28,Beaufort,round-trip,classical,
-29,Benaloh,round-trip,public_examples,
-30,Bifid,round-trip,classical,
-31,Blowfish,round-trip,providers,
-32,Blum-Goldwasser,round-trip,public_examples,
-33,Caesar Cipher,round-trip,classical,
-34,Camellia,round-trip,providers,
-35,CAST-128,round-trip,providers,
-36,CAST-256,round-trip,providers,
-37,CCM,round-trip,lab,AES-128
-38,ChaCha12,round-trip,providers,
-39,ChaCha20,round-trip,providers,
-40,ChaCha20-Poly1305,round-trip,lab,
-41,ChaCha8,round-trip,providers,
-42,Chor-Rivest,catalogue only,,
-43,CLEFIA,catalogue only,,
-44,Columnar Transposition,round-trip,classical,
-45,CRAFT,catalogue only,,
-46,Cramer-Shoup,round-trip,public_examples,
-47,Damgård-Jurik,round-trip,public_examples,s=2
-48,Deoxys-II,catalogue only,,
-49,DES,round-trip,providers,
-50,DryGASCON,catalogue only,,
-51,EAX,round-trip,lab,AES-256
-52,EC-ElGamal,round-trip,public_examples,P-256 shared ephemeral point for one fixture
-53,ECIES,round-trip,public_examples,ECDH P-256 HKDF AES-GCM demonstration
-54,Elephant-Delirium (v2),round-trip,providers,BC Elephant200
-55,ElGamal,round-trip,public_examples,
-56,Enigma,catalogue only,,
-57,F-FCSR,catalogue only,,
-58,FEAL,catalogue only,,
-59,ForkAE (PAEF-ForkSkinny-128-288),catalogue only,,
-60,Four-square,round-trip,classical,
-61,GCM,round-trip,lab,AES-128
-62,GIFT-128,catalogue only,,
-63,GIFT-64,catalogue only,,
-64,GIFT-COFB,round-trip,providers,
-65,Goldwasser-Micali,round-trip,public_examples,
-66,GOST 28147-89,round-trip,providers,
-67,Grain,round-trip,providers,Grain v1
-68,Grain-128,round-trip,providers,
-69,Grain-128a,catalogue only,,
-70,Grain-128AEADv2,catalogue only,,
-71,HC-128,round-trip,providers,
-72,HC-256,round-trip,providers,
-73,HIGHT,catalogue only,,
-74,Hill Cipher (3-symbol blocks),round-trip,classical,
-75,HPKE (X25519 / HKDF-SHA256 / ChaCha20-Poly1305),round-trip,lab,HPKE base mode
-76,IDEA,round-trip,providers,
-77,IDEA-NXT,catalogue only,,
-78,ISAP-A-128a,round-trip,providers,
-79,Jambu,catalogue only,,
-80,KASUMI,catalogue only,,
-81,Khazad,catalogue only,,
-82,KLEIN,catalogue only,,
-83,Kuznyechik,round-trip,providers,
-84,LBlock,catalogue only,,
-85,LEA,round-trip,providers,
-86,LED,catalogue only,,
-87,LEX,catalogue only,,
-88,LUC,catalogue only,,
-89,Magma,catalogue only,,
-90,MANTIS,catalogue only,,
-91,MARS,catalogue only,,
-92,McEliece,catalogue only,,
-93,Merkle-Hellman,round-trip,public_examples,
-94,MICKEY,catalogue only,,
-95,MICKEY-128,catalogue only,,
-96,Midori,catalogue only,,
-97,MISTY1,catalogue only,,
-98,Naccache-Stern,catalogue only,,
-99,Niederreiter,catalogue only,,
-100,Nihilist Cipher (3-digit symbols),round-trip,classical,
-101,Noekeon,round-trip,providers,
-102,NTRU,catalogue only,,
-103,OCB,round-trip,lab,AES-256
-104,Okamoto-Uchiyama,round-trip,public_examples,
-105,One-Time Pad,round-trip,lab,
-106,Paillier,round-trip,public_examples,
-107,Phelix,catalogue only,,
-108,PHOTON-Beetle,round-trip,providers,
-109,Piccolo,catalogue only,,
-110,Playfair,round-trip,classical,
-111,Porta Cipher,round-trip,classical,
-112,PRESENT,round-trip,lightweight,PRESENT-80
-113,PRIDE,catalogue only,,
-114,PRINCE,catalogue only,,
-115,QARMA,catalogue only,,
-116,Rabbit,catalogue only,,
-117,Rabin,round-trip,public_examples,
-118,Rail Fence,round-trip,classical,
-119,RC2,round-trip,providers,
-120,RC4,round-trip,providers,
-121,RC5,round-trip,providers,32/12/16
-122,RC6,round-trip,providers,
-123,RECTANGLE,catalogue only,,
-124,Rijndael,round-trip,providers,128-bit block
-125,Romulus-N,round-trip,providers,
-126,ROT13,round-trip,classical,
-127,ROT47,round-trip,classical,
-128,Route Cipher,round-trip,classical,
-129,RSA,round-trip,lab,RSA-3072 OAEP SHA256
-130,RSA-3072-OAEP + AES-256-GCM,round-trip,lab,
-131,RSAES-OAEP,round-trip,lab,3072 bits SHA256
-132,RSAES-PKCS1-v1_5,round-trip,lab,
-133,SAFER,catalogue only,,
-134,SAFER+,catalogue only,,
-135,SAFER++,catalogue only,,
-136,Salsa20,round-trip,providers,
-137,Saturnin,catalogue only,,
-138,SCHWAEMM256-128 (SPARKLE),round-trip,providers,
-139,Scytale,round-trip,classical,
-140,SEED,round-trip,providers,
-141,Serpent,round-trip,providers,
-142,SHARK,catalogue only,,
-143,SIMON,round-trip,lightweight,32/64
-144,SKINNY,catalogue only,,
-145,SKINNY-AEAD-M1,catalogue only,,
-146,Skipjack,round-trip,providers,
-147,SM4,round-trip,providers,
-148,SM4-CCM,round-trip,providers,
-149,SM4-GCM,round-trip,providers,
-150,SNOW 1.0,catalogue only,,
-151,SNOW 2.0,catalogue only,,
-152,SNOW 3G,catalogue only,,
-153,Sosemanuk,catalogue only,,
-154,SPECK,round-trip,lightweight,32/64
-155,Square,catalogue only,,
-156,TEA,round-trip,providers,
-157,Threefish,round-trip,providers,256 bits
-158,TinyJAMBU,catalogue only,,
-159,Trifid,round-trip,classical,
-160,Trivium,round-trip,lightweight,
-161,TWINE,catalogue only,,
-162,Twofish,round-trip,providers,
-163,Vernam Cipher,round-trip,lab,
-164,Vigenère,round-trip,classical,
-165,VMPC,round-trip,providers,
-166,XChaCha20-Poly1305,round-trip,lab,
-167,Xoodyak,round-trip,providers,
-168,XSalsa20,round-trip,providers,
-169,XTEA,round-trip,providers,
-170,XTS-AES-256 (two AES-256 keys),round-trip,lab,
-171,XXTEA,round-trip,lightweight,
-172,ZUC,round-trip,providers,ZUC-128
+id,profile,status,module,selection,first_version,new_vector_count
+1,3DES,round-trip,providers,,1.0.0,0
+2,A5/1,round-trip,punk,A5/1 aligned frame,1.1.0,1
+3,A5/2,round-trip,punk,A5/2 aligned frame,1.1.0,1
+4,A5/3,round-trip,punk,A5/3 KGCORE 112-bit downlink prefix,1.1.0,1
+5,A5/4,round-trip,punk,A5/4 KGCORE 112-bit downlink prefix,1.1.0,1
+6,ADFGVX,round-trip,classical,,1.0.0,0
+7,ADFGX,round-trip,classical,,1.0.0,0
+8,AES-128,round-trip,providers,,1.0.0,0
+9,AES-128-CTR,round-trip,lab,,1.0.0,0
+10,AES-192,round-trip,providers,,1.0.0,0
+11,AES-256,round-trip,providers,,1.0.0,0
+12,AES-256-CBC,round-trip,lab,,1.0.0,0
+13,AES-256-CTR,round-trip,lab,,1.0.0,0
+14,AES-CCM,round-trip,lab,AES-256,1.0.0,0
+15,AES-CCM-8,round-trip,lab,AES-256,1.0.0,0
+16,AES-GCM,round-trip,lab,AES-256,1.0.0,0
+17,AES-GCM-SIV,round-trip,lab,AES-256,1.0.0,0
+18,AES-PMAC-SIV,round-trip,extended,PMAC-SIV two 128-bit keys,1.1.0,1
+19,AES-SIV (two AES-256 keys),round-trip,lab,,1.0.0,0
+20,Affine Cipher,round-trip,classical,,1.0.0,0
+21,ARIA,round-trip,providers,,1.0.0,0
+22,Ascon-128,round-trip,providers,,1.0.0,0
+23,Ascon-128a,round-trip,providers,,1.0.0,0
+24,Ascon-AEAD128,round-trip,providers,,1.0.0,0
+25,Atbash,round-trip,classical,,1.0.0,0
+26,Autokey Cipher,round-trip,classical,,1.0.0,0
+27,Bacon Cipher,round-trip,classical,,1.0.0,0
+28,Beaufort,round-trip,classical,,1.0.0,0
+29,Benaloh,round-trip,public_examples,,1.0.0,0
+30,Bifid,round-trip,classical,,1.0.0,0
+31,Blowfish,round-trip,providers,,1.0.0,0
+32,Blum-Goldwasser,round-trip,public_examples,,1.0.0,0
+33,Caesar Cipher,round-trip,classical,,1.0.0,0
+34,Camellia,round-trip,providers,,1.0.0,0
+35,CAST-128,round-trip,providers,,1.0.0,0
+36,CAST-256,round-trip,providers,,1.0.0,0
+37,CCM,round-trip,lab,AES-128,1.0.0,0
+38,ChaCha12,round-trip,providers,,1.0.0,0
+39,ChaCha20,round-trip,providers,,1.0.0,0
+40,ChaCha20-Poly1305,round-trip,lab,,1.0.0,0
+41,ChaCha8,round-trip,providers,,1.0.0,0
+42,Chor-Rivest,round-trip,algebra,"GF(49) degree 2, nibble alphabet",1.1.0,0
+43,CLEFIA,round-trip,punk,CLEFIA-128,1.1.0,1
+44,Columnar Transposition,round-trip,classical,,1.0.0,0
+45,CRAFT,round-trip,extended,CRAFT 32 rounds,1.1.0,1
+46,Cramer-Shoup,round-trip,public_examples,,1.0.0,0
+47,Damgård-Jurik,round-trip,public_examples,s=2,1.0.0,0
+48,Deoxys-II,round-trip,native_lab,Deoxys-II-256 v1.41,1.1.0,0
+49,DES,round-trip,providers,,1.0.0,0
+50,DryGASCON,round-trip,native_lab,DryGASCON128k16,1.1.0,1
+51,EAX,round-trip,lab,AES-256,1.0.0,0
+52,EC-ElGamal,round-trip,public_examples,P-256 shared ephemeral point for one fixture,1.0.0,0
+53,ECIES,round-trip,public_examples,ECDH P-256 HKDF AES-GCM demonstration,1.0.0,0
+54,Elephant-Delirium (v2),round-trip,providers,BC Elephant200,1.0.0,0
+55,ElGamal,round-trip,public_examples,,1.0.0,0
+56,Enigma,round-trip,punk,Enigma I II III reflector A no plugs,1.1.0,0
+57,F-FCSR,round-trip,native_lab,F-FCSR-H,1.1.0,0
+58,FEAL,round-trip,punk,FEAL-NX 32 rounds,1.1.0,1
+59,ForkAE (PAEF-ForkSkinny-128-288),round-trip,native_lab,PAEF-ForkSkinny-128-288,1.1.0,1
+60,Four-square,round-trip,classical,,1.0.0,0
+61,GCM,round-trip,lab,AES-128,1.0.0,0
+62,GIFT-128,round-trip,native_lab,GIFT-128b,1.1.0,1
+63,GIFT-64,round-trip,native_lab,GIFT-64n,1.1.0,1
+64,GIFT-COFB,round-trip,providers,,1.0.0,0
+65,Goldwasser-Micali,round-trip,public_examples,,1.0.0,0
+66,GOST 28147-89,round-trip,providers,,1.0.0,0
+67,Grain,round-trip,providers,Grain v1,1.0.0,0
+68,Grain-128,round-trip,providers,,1.0.0,0
+69,Grain-128a,round-trip,native_lab,Grain-128a keystream only,1.1.0,0
+70,Grain-128AEADv2,round-trip,native_lab,Grain-128AEADv2,1.1.0,0
+71,HC-128,round-trip,providers,,1.0.0,0
+72,HC-256,round-trip,providers,,1.0.0,0
+73,HIGHT,round-trip,native_lab,HIGHT-128,1.1.0,1
+74,Hill Cipher (3-symbol blocks),round-trip,classical,,1.0.0,0
+75,HPKE (X25519 / HKDF-SHA256 / ChaCha20-Poly1305),round-trip,lab,HPKE base mode,1.0.0,0
+76,IDEA,round-trip,providers,,1.0.0,0
+77,IDEA-NXT,round-trip,native_lab,IDEA NXT128 128-bit key,1.1.0,1
+78,ISAP-A-128a,round-trip,providers,,1.0.0,0
+79,Jambu,round-trip,native_lab,JAMBU-AES-128 v2,1.1.0,0
+80,KASUMI,round-trip,punk,KASUMI 8 rounds,1.1.0,1
+81,Khazad,round-trip,punk,Khazad revised,1.1.0,1
+82,KLEIN,round-trip,native_lab,KLEIN-64 12 rounds,1.1.0,0
+83,Kuznyechik,round-trip,providers,,1.0.0,0
+84,LBlock,round-trip,native_lab,LBlock-80,1.1.0,1
+85,LEA,round-trip,providers,,1.0.0,0
+86,LED,round-trip,native_lab,LED-80,1.1.0,1
+87,LEX,round-trip,native_lab,LEX AES-128,1.1.0,0
+88,LUC,round-trip,algebra,LUC Lucas V with two 288-bit primes,1.1.0,0
+89,Magma,round-trip,punk,Magma RFC 8891 byte order,1.1.0,1
+90,MANTIS,round-trip,native_lab,MANTIS-8,1.1.0,1
+91,MARS,round-trip,punk,MARS revised 128-bit key,1.1.0,1
+92,McEliece,round-trip,algebra,"McEliece Hamming(7,4) one error",1.1.0,0
+93,Merkle-Hellman,round-trip,public_examples,,1.0.0,0
+94,MICKEY,round-trip,historical,MICKEY 2.0 80-bit key,1.1.0,0
+95,MICKEY-128,round-trip,native_lab,MICKEY-128 v2,1.1.0,0
+96,Midori,round-trip,native_lab,Midori64,1.1.0,1
+97,MISTY1,round-trip,punk,MISTY1,1.1.0,1
+98,Naccache-Stern,round-trip,algebra,Naccache-Stern 1997 knapsack,1.1.0,0
+99,Niederreiter,round-trip,algebra,"Niederreiter Hamming(7,4) seven weight-one symbols",1.1.0,0
+100,Nihilist Cipher (3-digit symbols),round-trip,classical,,1.0.0,0
+101,Noekeon,round-trip,providers,,1.0.0,0
+102,NTRU,round-trip,algebra,NTRUEncrypt N=11 p=3 q=128,1.1.0,0
+103,OCB,round-trip,lab,AES-256,1.0.0,0
+104,Okamoto-Uchiyama,round-trip,public_examples,,1.0.0,0
+105,One-Time Pad,round-trip,lab,,1.0.0,0
+106,Paillier,round-trip,public_examples,,1.0.0,0
+107,Phelix,round-trip,historical,Phelix 128-bit tag no AD,1.1.0,2
+108,PHOTON-Beetle,round-trip,providers,,1.0.0,0
+109,Piccolo,round-trip,native_lab,Piccolo-80,1.1.0,1
+110,Playfair,round-trip,classical,,1.0.0,0
+111,Porta Cipher,round-trip,classical,,1.0.0,0
+112,PRESENT,round-trip,lightweight,PRESENT-80,1.0.0,0
+113,PRIDE,round-trip,native_lab,PRIDE 128-bit key,1.1.0,1
+114,PRINCE,round-trip,native_lab,PRINCE 128-bit key,1.1.0,1
+115,QARMA,round-trip,extended,QARMA64 five rounds S-box 0,1.1.0,1
+116,Rabbit,round-trip,punk,Rabbit 64-bit IV,1.1.0,0
+117,Rabin,round-trip,public_examples,,1.0.0,0
+118,Rail Fence,round-trip,classical,,1.0.0,0
+119,RC2,round-trip,providers,,1.0.0,0
+120,RC4,round-trip,providers,,1.0.0,0
+121,RC5,round-trip,providers,32/12/16,1.0.0,0
+122,RC6,round-trip,providers,,1.0.0,0
+123,RECTANGLE,round-trip,native_lab,RECTANGLE-80,1.1.0,1
+124,Rijndael,round-trip,providers,128-bit block,1.0.0,0
+125,Romulus-N,round-trip,providers,,1.0.0,0
+126,ROT13,round-trip,classical,,1.0.0,0
+127,ROT47,round-trip,classical,,1.0.0,0
+128,Route Cipher,round-trip,classical,,1.0.0,0
+129,RSA,round-trip,lab,RSA-3072 OAEP SHA256,1.0.0,0
+130,RSA-3072-OAEP + AES-256-GCM,round-trip,lab,,1.0.0,0
+131,RSAES-OAEP,round-trip,lab,3072 bits SHA256,1.0.0,0
+132,RSAES-PKCS1-v1_5,round-trip,lab,,1.0.0,0
+133,SAFER,round-trip,punk,SAFER SK-128 10 rounds,1.1.0,1
+134,SAFER+,round-trip,native_lab,SAFER+ 128-bit key,1.1.0,1
+135,SAFER++,round-trip,historical,"SAFER++ 128-bit key seven rounds, experimental",1.1.0,0
+136,Salsa20,round-trip,providers,,1.0.0,0
+137,Saturnin,round-trip,native_lab,Saturnin CTR Cascade,1.1.0,1
+138,SCHWAEMM256-128 (SPARKLE),round-trip,providers,,1.0.0,0
+139,Scytale,round-trip,classical,,1.0.0,0
+140,SEED,round-trip,providers,,1.0.0,0
+141,Serpent,round-trip,providers,,1.0.0,0
+142,SHARK,round-trip,punk,SHARK-E,1.1.0,1
+143,SIMON,round-trip,lightweight,32/64,1.0.0,0
+144,SKINNY,round-trip,native_lab,SKINNY-128-384,1.1.0,1
+145,SKINNY-AEAD-M1,round-trip,native_lab,SKINNY-AEAD-M1,1.1.0,1
+146,Skipjack,round-trip,providers,,1.0.0,0
+147,SM4,round-trip,providers,,1.0.0,0
+148,SM4-CCM,round-trip,providers,,1.0.0,0
+149,SM4-GCM,round-trip,providers,,1.0.0,0
+150,SNOW 1.0,round-trip,native_lab,SNOW 1.0 IV mode 128-bit key,1.1.0,1
+151,SNOW 2.0,round-trip,native_lab,SNOW 2.0 128-bit key,1.1.0,1
+152,SNOW 3G,round-trip,native_lab,SNOW 3G raw generator big-endian words,1.1.0,1
+153,Sosemanuk,round-trip,native_lab,Sosemanuk 128-bit key,1.1.0,0
+154,SPECK,round-trip,lightweight,32/64,1.0.0,0
+155,Square,round-trip,punk,Square,1.1.0,1
+156,TEA,round-trip,providers,,1.0.0,0
+157,Threefish,round-trip,providers,256 bits,1.0.0,0
+158,TinyJAMBU,round-trip,native_lab,TinyJAMBU-128 lightweight-crypto variant,1.1.0,1
+159,Trifid,round-trip,classical,,1.0.0,0
+160,Trivium,round-trip,lightweight,,1.0.0,0
+161,TWINE,round-trip,native_lab,TWINE-80,1.1.0,1
+162,Twofish,round-trip,providers,,1.0.0,0
+163,Vernam Cipher,round-trip,lab,,1.0.0,0
+164,Vigenère,round-trip,classical,,1.0.0,0
+165,VMPC,round-trip,providers,,1.0.0,0
+166,XChaCha20-Poly1305,round-trip,lab,,1.0.0,0
+167,Xoodyak,round-trip,providers,,1.0.0,0
+168,XSalsa20,round-trip,providers,,1.0.0,0
+169,XTEA,round-trip,providers,,1.0.0,0
+170,XTS-AES-256 (two AES-256 keys),round-trip,lab,,1.0.0,0
+171,XXTEA,round-trip,lightweight,,1.0.0,0
+172,ZUC,round-trip,providers,ZUC-128,1.0.0,0

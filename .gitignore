@@ -1,0 +1,10 @@
+.lab/
+.venv/
+__pycache__/
+*.py[cod]
+*.dll
+*.jar
+*.kdbi
+*.der
+*.bin
+vault/

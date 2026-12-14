@@ -8,15 +8,19 @@ from Cryptodome.Cipher import AES, ChaCha20_Poly1305
 import providers
 import classical, lightweight, public_examples
 import kdbi as k
+import extended
 
 MODES = {9:modes.CTR,12:modes.CBC,13:modes.CTR,170:modes.XTS}
 AE = {14:aead.AESCCM,15:aead.AESCCM,16:aead.AESGCM,17:aead.AESGCMSIV,
       19:aead.AESSIV,37:aead.AESCCM,40:aead.ChaCha20Poly1305,61:aead.AESGCM}
-IDS = public_examples.IDS | lightweight.IDS | providers.IDS | classical.IDS | set(MODES) | set(AE) | {51,75,103,105,129,130,131,132,163,166}
+BASE_IDS = public_examples.IDS | lightweight.IDS | providers.IDS | classical.IDS | set(MODES) | set(AE) | {51,75,103,105,129,130,131,132,163,166}
 
+IDS = BASE_IDS | extended.IDS
 
 def encrypt(i, data):
     """Return ciphertext and a one-message decryptor retaining out-of-band parameters."""
+    if i in extended.IDS:
+        return extended.encrypt(i,data)
     if i in public_examples.IDS:
         return public_examples.encrypt(i,data)
     if i in lightweight.IDS:
@@ -68,7 +72,7 @@ def encrypt(i, data):
 
 
 def evaluate(i):
-    msg = classical.sample(i) if i in classical.IDS else bytes(range(32))
+    msg = classical.sample(i) if i in classical.IDS else extended.sample(i)
     base, decrypt = encrypt(i,msg)
     private = k.MLKEM768PrivateKey.generate()
     public, roles = private.public_key(), k.new_roles()
@@ -79,10 +83,19 @@ def evaluate(i):
 
 
 if __name__ == '__main__':
-    for i in sorted(IDS):
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--scope',choices=('base','new','all'),default='all')
+    scope = parser.parse_args().scope
+    selected = {'base':BASE_IDS,'new':extended.IDS,'all':IDS}[scope]
+    if IDS!=set(range(1,173)) or BASE_IDS & extended.IDS:
+        raise AssertionError('Unexpected catalogue IDs')
+    if scope!='base':
+        extended.ready()
+    for i in sorted(selected):
         evaluate(i)
         print(i,'PASS')
-    print(len(IDS),'tested profiles,',172-len(IDS),'catalogue only')
+    print(len(selected),'tested profiles,',len(IDS)-len(selected),'not selected')
 
 
 

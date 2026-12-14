@@ -1,6 +1,6 @@
 # KDBI_PQ_Encryption
 
-Version 1.0.0 · MIT · Python research prototype
+Version 1.1.0 · MIT · Python research prototype
 
 This package wraps a complete ciphertext object after encryption. Recovery authenticates the envelope, reconstructs the original bytes and leaves plaintext validation to the base decryptor. ML-KEM-768 supplies a per-object shared secret. Each endpoint also needs three distinct 32-byte role keys. No key is distributed with this repository.
 
@@ -46,16 +46,52 @@ The API accepts 1 to 1,048,576 base bytes. The AES-256-GCM demo accepts 0 to 1,0
 
 Run `python measure.py` inside the environment to check size and recovery at seven lengths. Expect different lengths because each trial uses fresh randomness. The study ran on Windows 11, CPython 3.12.14, cryptography 50.0.2 and its OpenSSL 4.0.3 backend.
 
-For the optional profile laboratory, install a 64-bit JDK 21, set JAVA_HOME to its directory and run the following in PowerShell. The Java provider is a separate dependency under its own licence.
+## Reproduce the 172-profile experiment
+
+Version 1.1.0 adds 60 executable cases to the original 112. The command-line file example still uses AES-256-GCM. The other profiles are small laboratory exercises. Many are obsolete, simplified, or unsafe for real information. Never use the laboratory to protect user data. The Python driver verifies both the recovered ciphertext and the recovered message.
+
+### Setup on Windows 11 x64
+
+Use a clean checkout. The full test uses 64-bit Python 3.12, a 64-bit JDK 21, Node.js 24 and the MSYS2 UCRT64 GCC/G++ toolchain (tested with 16.1.0). Put node, gcc, g++ and javac on PATH. Set JAVA_HOME to the JDK directory. A JRE alone may lack javac. An internet connection is required for setup. Use a short project path such as C:\\lab\\kdbi.
+
+After the quick-start installation, run these commands from the repository root.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r laboratory.txt
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r laboratory.txt
+$env:JAVA_HOME = Split-Path (Split-Path (Get-Command javac).Source)
 $env:BC_JAR = Join-Path $env:TEMP 'bcprov-jdk18on-1.83.jar'
 Invoke-WebRequest 'https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.83/bcprov-jdk18on-1.83.jar' -OutFile $env:BC_JAR
-.\.venv\Scripts\python.exe lab.py
+& $py build_lab.py
+& $py lab.py
+& $py check_profiles.py
 ```
 
-The adapter checks the JAR SHA-256 before starting the JVM. Expected summary is **112 tested profiles, 60 catalogue only**. The registry in profiles.csv maps all 172 IDs to their status. Each active fixture checks ciphertext equality and plaintext recovery for one message. Generic names may share an implementation. The laboratory uses 51 Java-backed adapters, 22 historical fixtures, 12 public-key examples, five lightweight examples and 22 other Python-dispatched cases. Some fixtures retain parameters in memory. They are not portable file formats. In particular, the educational group examples omit security checks, use small or simplified parameters and must never process real secrets. The classical examples assume a prepared alphabet and length. No fallback cipher is used for missing IDs.
+The builder downloads source from the 16 upstream repositories in [sources.json](sources.json). It checks SHA-256 digests and compiles C/C++ in a local .lab directory. Inspect the manifest and adapters before running them. External projects retain their original licences. The MIT licence applies to this project's own code. No vendor binaries, keys or private documents belong in the repository. Run the builder in a fresh checkout after changing versions. The Java adapter checks the Bouncy Castle JAR digest before starting the JVM. Run the lab serially because some reference ciphers have global state.
+
+| Command with the virtual environment active | Expected result |
+| --- | --- |
+| python -m unittest -v | Six core tests |
+| python lab.py --scope base | 112 original profiles, no extended build needed |
+| python lab.py --scope new | 60 additional profiles |
+| python lab.py | 172 tested profiles, 0 not selected |
+| python check_profiles.py | 42 known answers across 41 profiles, 60 paired recovery checks, six algebra checks and 20 rejected modifications |
+| python measure.py | Seven rows from 121 random base objects |
+
+The profile tests stop at the first failure. The extension contains 32 native adapters, 16 cases dispatched through Node.js, three external Python cases and nine local Python examples. The registry [profiles.csv](profiles.csv) records IDs, modules, parameters, introduction version and counts of additional vectors. The test records in [vectors.json](vectors.json) use public example values. The vector count excludes the six original unit tests. The replayed vectors include two Phelix cases and one reference case for each of 40 other profiles. For A5/3 and A5/4 the reference check covers the masked 114-bit downlink keystream. The round trip uses 14 complete bytes. The default fixture is 32 bytes. Enigma and the earlier classical ciphers use prepared text. Niederreiter uses seven symbols.
+
+The 60 paired checks regenerate two contexts of base encryption parameters per profile and recover both messages. Enigma has a fixed laboratory configuration. Niederreiter has a tiny permutation space. The remaining 58 cases also require distinct ciphertexts across the pair. The additional tamper checks change the first and last byte separately in the ten new authenticated modes. The script does not benchmark speed or establish security, conformance or independent interoperability.
+
+### Research scope and provenance
+
+- [FELICS](https://github.com/cryptolu/FELICS), [lightweight-crypto](https://github.com/rweather/lightweight-crypto), [skinny-c](https://github.com/rweather/skinny-c), [SUPERCOP](https://github.com/jedisct1/supercop), [CryptoStreams](https://github.com/crocs-muni/CryptoStreams), [CryptoMobile](https://github.com/mitshell/CryptoMobile), [LibTomCrypt](https://github.com/libtom/libtomcrypt) and the other C sources are selected by build_lab.py. Compatibility changes address header declarations, missing harness headers, duplicate functions and compiler modes. Windows word sizes and byte ordering matter.
+- [Cryptopunk](https://github.com/Jither/cryptopunk) supplies selected ECMAScript transforms. Python prepares relative imports and invokes the provider via standard input. A5/3 and A5/4 use the KGCORE recurrence with KASUMI, as in [libosmocore](https://github.com/osmocom/libosmocore/blob/d6cc54d83f7663b8828231a54b5f50600b56837f/tests/a5/a5_test.c). Magma uses the ordering in [RFC 8891](https://www.rfc-editor.org/rfc/rfc8891).
+- The extension loads CRAFT, QARMA64 and AES-PMAC-SIV from pinned Python sources. The builder omits the QARMA Python 2 demonstration and removes an obsolete type-only import in PMAC.
+- The local historical examples implement [MICKEY 2.0](https://doi.org/10.3390/sym12010032), [Phelix](https://www.schneier.com/wp-content/uploads/2016/02/paper-phelix.pdf) and experimental SAFER++ using the [NESSIE design](https://pure.royalholloway.ac.uk/ws/files/47494191/NESSIE_Bookv015.pdf) and the [linear transform in section III.9.1.3](https://citeseerx.ist.psu.edu/document?doi=af0d88dc248457d32ba9d99ae18260db26c3ed2f&repid=rep1&type=pdf). SAFER++ and MICKEY 2.0 have round-trip checks only in this release.
+- The six algebra cases illustrate Chor–Rivest, LUC, McEliece, the Naccache–Stern knapsack, Niederreiter and NTRUEncrypt with small parameters. The two coding examples use Hamming(7,4). They do not implement a production Goppa-code system. The NTRU example uses 11 coefficients. Some fixtures retain keys, IVs and parameters in memory. They do not define interchangeable file formats.
+- Public test pairs support regression testing. Some derive from the same upstream provider as the algorithm. No substantial security conclusion follows from a successful round trip. Missing providers cause errors and never fall back to another cipher.
+
+
 
 ## Limits and maintenance
 
